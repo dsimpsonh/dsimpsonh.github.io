@@ -581,7 +581,7 @@ def body_poiesis():
             + A('mailto:' + SITE['email'] + '?subject=Design%20Poiesis', 'Run it with your class or studio →', 'btn ghost', 'email_click', position='poiesis-hero'))
     return f"""
 <section class="hero" style="border-top:0"><div class="wrap">
-<div class="eyebrow"><span class="lab">Design Poiesis · a design methodology for the age of AI</span><span class="badge">{esc(P['status'])} · {esc(P['version'])}</span></div>
+<div class="eyebrow"><span class="lab">Design Poiesis · a design methodology for the age of AI</span></div>
 <h1 style="max-width:13ch">Every insight <em>carries its trail</em>.</h1>
 <p class="sub">{esc(P['summary'])} It is Diana Simpson-Hernandez's own method, formalised from fifteen years of design practice and the building of a technology venture from scratch.</p>
 <div class="row">{btns}</div>
@@ -617,7 +617,7 @@ def body_poiesis():
 </div></section>
 <section id="name" class="tight"><div class="wrap"><div class="two"><div class="prose"><div class="sh"><span class="lab">The name</span><h2>Why <em>poiesis</em>.</h2></div><p>{esc(P['name'])}</p></div>
 <div class="card dark" style="align-items:flex-start"><span class="lab">Use it</span><h3>Teaching it, or trying it in a studio?</h3><p>Design Poiesis runs as a lecture, a half-day workshop or a studio session, in English or Spanish. If you run the moves, the trail you keep is the most useful feedback there is.</p><div class="foot" style="justify-content:flex-start">{A('mailto:' + SITE['email'] + '?subject=Design%20Poiesis', 'Email Diana →', 'btn coral', 'email_click', position='poiesis-name')}</div></div></div>
-<p style="margin-top:28px;font-size:13px;color:var(--muted)">© {datetime.date.today().year} Diana Simpson-Hernandez. Design Poiesis is a design methodology by Diana Simpson-Hernandez · {esc(P['version'])} · {esc(P['status']).lower()}.</p></div></section>
+<p style="margin-top:28px;font-size:13px;color:var(--muted)">© {datetime.date.today().year} Diana Simpson-Hernandez. Design Poiesis is a design methodology by Diana Simpson-Hernandez.</p></div></section>
 """
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -714,7 +714,7 @@ def body_methods():
     return f"""
 {hero('Methods', 'Methods, published <em>in full</em>.', 'Design Poiesis is the core: how ideas get made and made defensible. The applied methods take it into specific decisions, questions and ventures. Each is written down with its instruments and its gates, so anyone can check the reasoning, use it, or argue with it.', A(LIB + '/', 'Open the framework library →', 'btn', 'framework_open', framework='library'))}
 <section id="design-poiesis"><div class="wrap">
-<div class="card dark" style="align-items:flex-start;padding:clamp(28px,4vw,48px)"><span class="lab">The core method · {esc(POIESIS['version'])}</span><h3 style="font-size:clamp(30px,4vw,48px)">Design Poiesis</h3><p class="line" style="color:#fff">{esc(POIESIS['tagline'])}</p><p style="max-width:70ch">{esc(POIESIS['summary'])}</p>
+<div class="card dark" style="align-items:flex-start;padding:clamp(28px,4vw,48px)"><span class="lab">The core method</span><h3 style="font-size:clamp(30px,4vw,48px)">Design Poiesis</h3><p class="line" style="color:#fff">{esc(POIESIS['tagline'])}</p><p style="max-width:70ch">{esc(POIESIS['summary'])}</p>
 <div class="foot" style="justify-content:flex-start">{A('/design-poiesis/', 'Read the method →', 'btn coral', 'cta_click', kind='poiesis', position='methods-feature')}</div></div>
 </div></section>
 {section('methods', 'Applied methods', f'{NUMBER_WORDS[len([m for m in METHODS["methods"] if not m.get("featured")])]} <em>applied</em> methods.', f'<div class="grid g2">{cards}</div>', 'Each of these starts from a specific decision, question, revenue stream, venture or build, and sets out up front how to tell whether it got better. They live in the open framework library.')}
