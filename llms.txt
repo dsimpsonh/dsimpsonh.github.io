@@ -2,7 +2,7 @@
 
 > Designer, educator, innovator and founder based in London. Author of Design Poiesis, a design methodology for the age of AI. Founder and CEO of Aletheai (behavioural decision intelligence). Lecturer at IED Madrid; mentor at London College of Communication (UAL). FRSA, AFHEA.
 
-Design Poiesis is a design methodology for the age of AI: five moves, two rails and a gate that turn informed intuition into design claims you can trace and test. It is a design hypothesis, to be tested.
+Design Poiesis is a design methodology for the age of AI: five moves, two rails and a gate that turn informed intuition into design claims you can trace and test.
 
 ## Core pages
 - [Design Poiesis](https://dianasimpsonhernandez.com/design-poiesis/): the method in full

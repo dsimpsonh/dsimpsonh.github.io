@@ -41,7 +41,7 @@ SITE = {
 LIB = "https://frameworks.dianasimpsonhernandez.com"
 
 PROFILE = {
-    "availability": "From 1 December 2026",
+    "availability": "Get in touch",
     "open_to": [
         "Fellowships, residencies and research collaborations in AI governance, assurance and safety",
         "Founding and leadership roles in AI product and AI governance",
@@ -535,7 +535,7 @@ def patent_cards() -> str:
 def contact_card(heading: str = "Fellowships, research, teaching and leadership roles.") -> str:
     li = "".join(f"<li>{esc(x)}</li>" for x in PROFILE["open_to"])
     return f"""<section id="contact" class="tight"><div class="wrap"><div class="card dark" style="align-items:flex-start">
-<span class="lab">Contact · available {esc(PROFILE['availability'][0].lower() + PROFILE['availability'][1:])}</span><h3 style="font-size:clamp(26px,3vw,38px);max-width:24ch">{heading}</h3>
+<span class="lab">Contact · {esc(PROFILE['availability'].lower())}</span><h3 style="font-size:clamp(26px,3vw,38px);max-width:24ch">{heading}</h3>
 <ul class="clean" style="margin:6px 0 4px">{li}</ul>
 <div class="foot" style="justify-content:flex-start">{A('mailto:'+SITE['email'], 'Email Diana →', 'btn coral', 'email_click', position='contact')}{A(PROFILE['cv'], 'CV (PDF) ↓', 'btn ghost', 'cv_download', position='contact-card')}{A(PROFILE['linkedin'], 'LinkedIn →', 'btn ghost', 'channel_click', channel='linkedin', position='contact')}</div>
 </div></div></section>"""
@@ -956,7 +956,7 @@ PAGES = [
     {"slug": "contact", "path": "/contact/", "file": "contact/index.html", "nav": "/contact/",
      "title": "Contact | Diana Simpson-Hernandez",
      "og_title": "Get in touch.",
-     "description": f"Fellowships, research collaborations, leadership roles, lectures and talks. {PROFILE['availability']}. London, remote-first. English and Spanish.",
+     "description": f"Fellowships, research collaborations, leadership roles, lectures and talks. London, remote-first. English and Spanish.",
      "jsonld": ld_graph({"@type": "ContactPage", "url": SITE["domain"] + "/contact/", "about": ME}, ld_breadcrumb(("Home", "/"), ("Contact", "/contact/"))),
      "body": body_contact, "og_kicker": "Contact", "og_sub": "Fellowships · research · teaching · leadership roles"},
     {"slug": "es", "path": "/es/", "file": "es/index.html", "nav": "", "lang": "es",
@@ -994,7 +994,7 @@ LLMS_TXT = """# Diana Simpson-Hernandez
 
 > Designer, educator, innovator and founder based in London. Author of Design Poiesis, a design methodology for the age of AI. Founder and CEO of Aletheai (behavioural decision intelligence). Lecturer at IED Madrid; mentor at London College of Communication (UAL). FRSA, AFHEA.
 
-Design Poiesis is a design methodology for the age of AI: five moves, two rails and a gate that turn informed intuition into design claims you can trace and test. It is a design hypothesis, to be tested.
+Design Poiesis is a design methodology for the age of AI: five moves, two rails and a gate that turn informed intuition into design claims you can trace and test.
 
 ## Core pages
 - [Design Poiesis]({d}/design-poiesis/): the method in full
