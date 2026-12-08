@@ -741,7 +741,7 @@ def body_tools():
         cards += f"""<div class="card tool"><span class="lab coral">{esc(t['kind'])}</span><h3>{esc(t['name'])}</h3><p class="line">{esc(t['line'])}</p><p>{esc(t['text'])}</p><div class="tiers">{tiers}</div><div class="foot" style="justify-content:flex-start">{tool_link(t)}</div></div>"""
     return f"""
 {hero('Tools', 'Tools you can <em>use today</em>.', 'Software and canvases built from the methods. Every tool has a free way in; the paid versions go further.')}
-{section('tools', 'All tools', f'{NUMBER_WORDS.get(len(TOOLS), str(len(TOOLS)))} <em>tools</em>.', f'<div class="grid g2">{cards}</div>', 'Free means free: no email gate. Paid versions are one payment, not a subscription.')}
+{section('tools', 'All tools', f'{NUMBER_WORDS.get(len(TOOLS), str(len(TOOLS)))} <em>tools</em>.', f'<div class="grid g2">{cards}</div>', 'Free means free: downloads just ask for your first name and email. Paid versions are one payment, not a subscription.')}
 """
 
 def body_teaching():
