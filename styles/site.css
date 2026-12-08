@@ -170,13 +170,20 @@ footer .base{margin-top:48px;padding-top:20px;border-top:1px solid rgba(255,255,
 .ol-num li::before{content:counter(o,decimal-leading-zero);position:absolute;left:0;top:1px;font:600 12px/1.6 var(--sans);letter-spacing:.08em;color:var(--purple)}
 .badge{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral-ink);border:1px solid #FFC9CB;background:#FFF0F0;border-radius:999px;padding:8px 12px}
 /* sign-up form (Systeme.io embedded POST) */
-.signup{display:grid;gap:12px;margin-top:18px;padding:22px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:0 18px 48px -28px rgba(42,27,94,.35)}
-.signup .f2{display:grid;grid-template-columns:1fr 1.4fr;gap:10px}@media(max-width:560px){.signup .f2{grid-template-columns:1fr}}
-.signup label.fl{display:grid;gap:6px;font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.signup input[type=text],.signup input[type=email]{font:400 16px/1.2 var(--sans);color:var(--ink);padding:13px 16px;border:1px solid var(--line);border-radius:999px;background:var(--lilac);outline:none;transition:border-color .15s,box-shadow .15s;letter-spacing:0;text-transform:none}
-.signup input:focus{border-color:var(--violet);box-shadow:0 0 0 3px rgba(138,123,232,.25);background:#fff}
-.signup .consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.45;color:var(--body-ink)}
-.signup .consent input{margin-top:3px;width:16px;height:16px;accent-color:var(--purple);flex:none}
-.signup .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.signup .note{font-size:12px;color:var(--muted)}
-.signup button.btn{cursor:pointer;font-family:inherit}
+.signup{position:relative;display:grid;gap:16px;margin-top:20px;padding:26px 24px 22px;border:1px solid var(--line);border-radius:var(--r);background:#fff;box-shadow:0 22px 56px -30px rgba(42,27,94,.45);overflow:hidden}
+.signup::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--grad)}
+.signup .f2{display:grid;grid-template-columns:1fr 1.4fr;gap:12px}@media(max-width:560px){.signup .f2{grid-template-columns:1fr}}
+.signup label.fl{display:grid;gap:8px;font:500 10.5px/1 var(--mono,var(--sans));letter-spacing:.18em;text-transform:uppercase;color:var(--purple)}
+.signup input[type=text],.signup input[type=email]{-webkit-appearance:none;appearance:none;width:100%;font:400 17px/1.2 var(--sans);color:var(--ink);padding:14px 18px;border:1.5px solid transparent;border-radius:12px;
+background:linear-gradient(var(--lilac),var(--lilac)) padding-box,linear-gradient(90deg,var(--pop),var(--pop)) border-box;outline:none;transition:background .2s,box-shadow .2s;letter-spacing:0;text-transform:none}
+.signup input::placeholder{color:#9A94BA;font-family:var(--display);font-style:italic;font-size:17px}
+.signup input:hover{background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,var(--violet),var(--violet)) border-box}
+.signup input:focus{background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;box-shadow:0 10px 26px -14px rgba(91,75,196,.55)}
+.signup .consent{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.5;color:var(--body-ink);cursor:pointer}
+.signup .consent input{-webkit-appearance:none;appearance:none;flex:none;width:20px;height:20px;margin-top:1px;border:1.5px solid var(--violet);border-radius:6px;background:#fff;display:grid;place-content:center;cursor:pointer;transition:background .15s}
+.signup .consent input::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.signup .consent input:checked{background:var(--grad);border-color:transparent}.signup .consent input:checked::after{opacity:1}
+.signup .consent input:focus-visible{box-shadow:0 0 0 3px rgba(138,123,232,.35)}
+.signup .row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.signup .note{font:500 10.5px/1 var(--mono,var(--sans));letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.signup button.btn{cursor:pointer;font-family:inherit;padding:15px 26px;font-size:15px}
