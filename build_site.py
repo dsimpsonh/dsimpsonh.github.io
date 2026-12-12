@@ -61,7 +61,6 @@ CHANNELS = [
     # key, label, url, blurb, kind   (v5: Skool and Instagram removed, no course funnel; YouTube off until it has content)
     ("substack",  "Substack",  "https://dianasimpsonhernandez.substack.com", "Essays on decision intelligence and AI that can be held to account.", "writing"),
     ("linkedin",  "LinkedIn",  PROFILE["linkedin"], "Field notes from building Aletheai.", "social"),
-    ("github",    "GitHub",    "https://github.com/dsimpsonh", "Open frameworks and code.", "code"),
 ]
 CH = {c[0]: c for c in CHANNELS}
 
@@ -674,7 +673,7 @@ def body_home():
 <div class="side">
 <h4 class="lab">Education</h4><ul class="clean">{edu}</ul>
 <h4 class="lab">Fellowships and memberships</h4><ul class="clean">{mem}</ul>
-<h4 class="lab">Resources</h4><ul class="clean"><li>{A(PROFILE['cv'], 'CV (PDF) ↓', '', 'cv_download', position='bio')}</li><li>{A(PROFILE['linkedin'], 'LinkedIn ↗')}</li><li>{A('https://github.com/dsimpsonh', 'GitHub ↗')}</li><li><a href="/es/" hreflang="es">Perfil en español →</a></li></ul>
+<h4 class="lab">Resources</h4><ul class="clean"><li>{A(PROFILE['cv'], 'CV (PDF) ↓', '', 'cv_download', position='bio')}</li><li>{A(PROFILE['linkedin'], 'LinkedIn ↗')}</li><li><a href="/es/" hreflang="es">Perfil en español →</a></li></ul>
 </div></div></div></section>
 {contact_card()}
 """
