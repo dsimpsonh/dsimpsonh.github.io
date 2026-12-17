@@ -13,7 +13,7 @@ To add an essay or a talk: add one entry to the JSON file, run, commit. No HTML 
 Every page is generated from the same head(), nav() and footer(), so SEO tags,
 structured data and the analytics snippet cannot drift between pages.
 
-Location: London, remote-first. Madrid appears only as "IED Madrid" (an institution), never as where she lives.
+Location: London. (No right-to-work or remote-first lines: Diana is not job-hunting, 17 Dec 2026.) Madrid appears only as "IED Madrid" (an institution), never as where she lives.
 Disclosure rules (do not relax without checking): as-filed patent wording only; "six patent applications filed";
 no commercial figures (ARR, market size, per-agent savings, pilot claims); no codenames; DiSH Creative not named.
 """
@@ -44,10 +44,9 @@ PROFILE = {
     "availability": "Get in touch",
     "open_to": [
         "Fellowships, residencies and research collaborations in AI governance, assurance and safety",
-        "Founding and leadership roles in AI product and AI governance",
         "Guest lectures, workshops and talks, in English or Spanish",
     ],
-    "location": "London · remote-first",
+    "location": "London",
     "cv": "/assets/dsh-cv.pdf",
     "linkedin": "https://linkedin.com/in/dianasimpson",
 }
@@ -531,7 +530,7 @@ def patent_cards() -> str:
     return '<div class="grid g2x">' + "".join(
         f'<div class="card"><span class="lab">{esc(p["label"])}</span><h3>{esc(p["title"])}</h3><p>{esc(p["text"])}</p></div>' for p in ALETHEAI["patents"]) + "</div>"
 
-def contact_card(heading: str = "Fellowships, research, teaching and leadership roles.") -> str:
+def contact_card(heading: str = "Fellowships, research, teaching and talks.") -> str:
     li = "".join(f"<li>{esc(x)}</li>" for x in PROFILE["open_to"])
     return f"""<section id="contact" class="tight"><div class="wrap"><div class="card dark" style="align-items:flex-start">
 <span class="lab">Contact · {esc(PROFILE['availability'].lower())}</span><h3 style="font-size:clamp(26px,3vw,38px);max-width:24ch">{heading}</h3>
@@ -652,7 +651,7 @@ def body_home():
     mem = "".join(f"<li>{x}</li>" for x in ["FRSA, Royal Society of Arts", "AFHEA, Higher Education Academy", "Education Ambassador, CREATE", "Certified Scrum Master · ILM Level 3 Leadership"])
     return f"""
 <section class="hero" style="border-top:0"><div class="wrap">
-<div class="eyebrow"><span class="lab">Diana Simpson-Hernandez</span><span class="lab">London · remote-first</span><span class="lab">FRSA · AFHEA</span></div>
+<div class="eyebrow"><span class="lab">Diana Simpson-Hernandez</span><span class="lab">London</span><span class="lab">FRSA · AFHEA</span></div>
 <h1 class="name" style="max-width:15ch">Designer, educator, innovator, <em>founder</em>.</h1>
 <p class="sub">Diana Simpson-Hernandez has spent fifteen years designing products, services and ventures, and teaching other people to do the same. She is the author of Design Poiesis, a design method for the age of AI, the founder of Aletheai, a lecturer at IED Madrid and a mentor at London College of Communication (UAL).</p>
 <div class="row">{A('/design-poiesis/', 'Design Poiesis →', 'btn', 'cta_click', kind='poiesis', position='hero')}{A('/writing/', 'Read the writing', 'btn ghost', 'cta_click', kind='writing', position='hero')}{A('#bio', 'Biography ↓', 'btn ghost', 'cta_click', kind='bio', position='hero')}</div>
@@ -775,20 +774,20 @@ def body_archive():
 
 def body_contact():
     facts = "".join(f'<div><span class="lab">{k}</span><b>{v}</b></div>' for k, v in [
-        ("Availability", esc(PROFILE["availability"])), ("Location", esc(PROFILE["location"])), ("Languages", "English · Spanish"), ("Right to work", "UK, no sponsorship needed")])
+        ("Availability", esc(PROFILE["availability"])), ("Location", esc(PROFILE["location"])), ("Languages", "English · Spanish")])
     li = "".join(f"<li>{esc(x)}</li>" for x in PROFILE["open_to"])
     return f"""
 {hero('Contact', 'Get in <em>touch</em>.', 'Email is the quickest way to reach Diana. For press, include your deadline; for a lecture or talk, the audience and the date.', A('mailto:'+SITE['email'], 'Email Diana →', 'btn', 'email_click', position='contact-hero') + A(PROFILE['cv'], 'CV (PDF) ↓', 'btn ghost', 'cv_download', position='contact-hero') + A(PROFILE['linkedin'], 'LinkedIn →', 'btn ghost', 'channel_click', channel='linkedin', position='contact-hero'))}
 <section class="tight" style="border-top:0;padding-top:0"><div class="wrap"><div class="facts">{facts}</div></div></section>
 {section('open', 'Open to', 'What Diana is <em>open to</em>.', f'<ul class="clean" style="font-size:17px;max-width:70ch">{li}</ul>')}
-{channels_block('Elsewhere', 'Read the essays, follow the build, or look at the code.')}
+{channels_block('Elsewhere', 'Read the essays or follow the build.')}
 """
 
 def body_es():
     sub = CH["substack"][2]
     return f"""
 <section class="hero" style="border-top:0"><div class="wrap">
-<div class="eyebrow"><span class="lab">Diana Simpson-Hernandez</span><span class="lab">Londres · trabajo en remoto</span><span class="lab">FRSA · AFHEA</span></div>
+<div class="eyebrow"><span class="lab">Diana Simpson-Hernandez</span><span class="lab">Londres</span><span class="lab">FRSA · AFHEA</span></div>
 <h1 class="name" style="max-width:15ch">Diseñadora, educadora, innovadora, <em>fundadora</em>.</h1>
 <p class="sub">Diana Simpson-Hernandez lleva quince años diseñando productos, servicios y empresas, y enseñando a otros a hacerlo. Es autora de Design Poiesis, un método de diseño para la era de la IA, fundadora de Aletheai, profesora en el IED Madrid y mentora en el London College of Communication (UAL).</p>
 <div class="row">{A('/design-poiesis/', 'Design Poiesis (en inglés) →', 'btn', 'cta_click', kind='poiesis', position='es-hero')}{A('mailto:'+SITE['email'], 'Escribir a Diana', 'btn ghost', 'email_click', position='es-hero')}</div>
@@ -962,9 +961,9 @@ PAGES = [
     {"slug": "contact", "path": "/contact/", "file": "contact/index.html", "nav": "/contact/",
      "title": "Contact | Diana Simpson-Hernandez",
      "og_title": "Get in touch.",
-     "description": f"Fellowships, research collaborations, leadership roles, lectures and talks. London, remote-first. English and Spanish.",
+     "description": f"Fellowships, research collaborations, workshops, lectures and talks. London. English and Spanish.",
      "jsonld": ld_graph({"@type": "ContactPage", "url": SITE["domain"] + "/contact/", "about": ME}, ld_breadcrumb(("Home", "/"), ("Contact", "/contact/"))),
-     "body": body_contact, "og_kicker": "Contact", "og_sub": "Fellowships · research · teaching · leadership roles"},
+     "body": body_contact, "og_kicker": "Contact", "og_sub": "Fellowships · research · teaching · talks"},
     {"slug": "es", "path": "/es/", "file": "es/index.html", "nav": "", "lang": "es",
      "title": "Diana Simpson-Hernandez — diseñadora, educadora, innovadora y fundadora",
      "og_title": "Diseñadora, educadora, innovadora, fundadora.",
