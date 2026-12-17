@@ -778,7 +778,7 @@ def body_contact():
     li = "".join(f"<li>{esc(x)}</li>" for x in PROFILE["open_to"])
     return f"""
 {hero('Contact', 'Get in <em>touch</em>.', 'Email is the quickest way to reach Diana. For press, include your deadline; for a lecture or talk, the audience and the date.', A('mailto:'+SITE['email'], 'Email Diana →', 'btn', 'email_click', position='contact-hero') + A(PROFILE['cv'], 'CV (PDF) ↓', 'btn ghost', 'cv_download', position='contact-hero') + A(PROFILE['linkedin'], 'LinkedIn →', 'btn ghost', 'channel_click', channel='linkedin', position='contact-hero'))}
-<section class="tight" style="border-top:0;padding-top:0"><div class="wrap"><div class="facts">{facts}</div></div></section>
+<section class="tight" style="border-top:0;padding-top:0"><div class="wrap"><div class="facts" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">{facts}</div></div></section>
 {section('open', 'Open to', 'What Diana is <em>open to</em>.', f'<ul class="clean" style="font-size:17px;max-width:70ch">{li}</ul>')}
 {channels_block('Elsewhere', 'Read the essays or follow the build.')}
 """
