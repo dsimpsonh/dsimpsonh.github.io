@@ -289,12 +289,18 @@ EXTRA_CSS = """
 .ol-num li{counter-increment:o;position:relative;padding-left:40px;font-size:16px}
 .ol-num li::before{content:counter(o,decimal-leading-zero);position:absolute;left:0;top:1px;font:600 12px/1.6 var(--sans);letter-spacing:.08em;color:var(--purple)}
 .badge{display:inline-flex;align-items:center;gap:8px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--coral-ink);border:1px solid #FFC9CB;background:#FFF0F0;border-radius:999px;padding:8px 12px}
+.nav ul a{white-space:nowrap}
+@media(max-width:1200px){.nav ul{gap:14px}.nav ul a{font-size:14px}}
+@media(max-width:940px){.nav ul{gap:10px}.nav ul a{font-size:13px}}
+@media(max-width:1060px){.nav .cta{display:none}}
+@media(max-width:860px){.nav .lang{display:none}}
+@media(max-width:840px){.nav ul{gap:8px}.nav ul a{font-size:12.5px}}
 """
 
 # ─────────────────────────────────────────────────────────────────────────────
 # SHARED CHROME
 # ─────────────────────────────────────────────────────────────────────────────
-NAV = [("/design-poiesis/", "Design Poiesis"), ("/aletheai/", "Aletheai"), ("/writing/", "Writing"), ("/methods/", "Methods"), ("/tools/", "Tools"), ("/teaching/", "Teaching"), ("/archive/", "Archive"), ("/contact/", "Contact")]
+NAV = [("/design-poiesis/", "Design Poiesis"), ("/aletheai/", "Aletheai"), ("/writing/", "Writing"), ("/methods/", "Methods"), ("/tools/", "Tools"), ("https://www.youtube.com/@DianaSimpsonHernandez", "Videos"), ("/teaching/", "Teaching"), ("/archive/", "Archive"), ("/contact/", "Contact")]
 
 def analytics() -> str:
     wid = SITE.get("umami_website_id", "").strip()
