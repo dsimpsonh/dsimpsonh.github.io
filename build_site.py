@@ -300,7 +300,7 @@ EXTRA_CSS = """
 # ─────────────────────────────────────────────────────────────────────────────
 # SHARED CHROME
 # ─────────────────────────────────────────────────────────────────────────────
-NAV = [("/design-poiesis/", "Design Poiesis"), ("/aletheai/", "Aletheai"), ("/writing/", "Writing"), ("/methods/", "Methods"), ("/tools/", "Tools"), ("https://www.youtube.com/@DianaSimpsonHernandez", "Videos"), ("/teaching/", "Teaching"), ("/archive/", "Archive"), ("/contact/", "Contact")]
+NAV = [("/aletheai/", "Aletheai"), ("/writing/", "Writing"), ("/methods/", "Methods"), ("/tools/", "Tools"), ("https://www.youtube.com/@DianaSimpsonHernandez", "Videos"), ("/teaching/", "Teaching"), ("/archive/", "Archive"), ("/contact/", "Contact")]
 
 def analytics() -> str:
     wid = SITE.get("umami_website_id", "").strip()
@@ -922,7 +922,7 @@ PAGES = [
      "description": "Diana Simpson-Hernandez is a designer, educator, innovator and founder: author of Design Poiesis, a design method for the age of AI; founder and CEO of Aletheai; lecturer at IED Madrid and mentor at London College of Communication (UAL).",
      "jsonld": ld_graph({"@type": "ProfilePage", "mainEntity": ME, "url": SITE["domain"] + "/"}),
      "body": body_home, "og_kicker": "Diana Simpson-Hernandez", "og_sub": "Author of Design Poiesis · founder of Aletheai · lecturer, IED Madrid"},
-    {"slug": "design-poiesis", "path": "/design-poiesis/", "file": "design-poiesis/index.html", "nav": "/design-poiesis/",
+    {"slug": "design-poiesis", "path": "/design-poiesis/", "file": "design-poiesis/index.html", "nav": "/methods/",
      "title": "Design Poiesis — a design methodology for the age of AI | Diana Simpson-Hernandez",
      "og_title": "Every insight carries its trail.",
      "description": "Design Poiesis by Diana Simpson-Hernandez: five moves, two rails and a gate that turn informed intuition into design claims you can trace and test. For designers, and for anyone doing structured creative work with AI.",
